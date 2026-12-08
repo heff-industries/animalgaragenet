@@ -1,0 +1,20 @@
+/**
+ * Cloudflare Workers deploy (ADAPTER=cloudflare).
+ * Build: npm run build:cloudflare
+ * Deploy: npx wrangler deploy
+ * Adapter sets Worker entry + assets automatically — do not set `main`.
+ *
+ * Hyperdrive: see deploy/db/hyperdrive.md
+ *   npx wrangler hyperdrive create animalgarage --connection-string="$DATABASE_URL"
+ * then add:
+ *   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "YOUR_HYPERDRIVE_ID" }]
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "animalgarage",
+	"compatibility_date": "2025-11-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true
+	}
+}
